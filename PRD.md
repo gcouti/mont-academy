@@ -36,7 +36,7 @@ atualizado: 2026-10-05
   toda a turma. Se achar que alguma coisa está errada ou incompleta, traga
   para a aula — não mude por conta própria.
 - **Do E07 ao E11, você ganha pontos pontuais de escolha própria**
-  (um indicador e um alerta extra no E07, uma ferramenta MCP no E10) — mas
+  (um indicador e um alerta extra no E07, uma ferramenta MCP no E11) — mas
   as seções 1, 2 e 4 continuam as mesmas até o fim do curso. A bifurcação
   completa deste PRD só acontece depois que o curso termina. Ver seção 13.
 - **A seção 14 (Status por Encontro) é sua para atualizar.** É o seu
@@ -110,7 +110,7 @@ equipe, multiempresa ou cliente com login próprio ainda — ver seção 4
 | Fase | Encontros | O que vale |
 |---|---|---|
 | **Fundação compartilhada** | E01–E06 | Este PRD, seções 1–9, igual para toda a turma. Você não personaliza nada ainda — nem entidade, nem escopo |
-| **Extensões aditivas** | E07–E11 | A arquitetura e o escopo (seções 1, 2, 4, 5, 6, 9, 10) continuam os mesmos. Você acrescenta pontos específicos — um indicador e um alerta extra no E07, uma ferramenta MCP própria no E10 — mas não reescreve sua visão nem seu escopo ainda |
+| **Extensões aditivas** | E07–E11 | A arquitetura e o escopo (seções 1, 2, 4, 5, 6, 9, 10) continuam os mesmos. Você acrescenta pontos específicos — um indicador e um alerta extra no E07, uma ferramenta MCP própria no E11 — mas não reescreve sua visão nem seu escopo ainda |
 | **Sua personalização real** | Depois do curso (sessão de 30 dias, e além) | Você bifurca o PRD de verdade (seção 13): reescreve visão, usuário e escopo para evoluir o sistema do seu jeito |
 
 Essa divisão existe por um motivo simples: até o E06 você ainda não tem
@@ -152,11 +152,11 @@ cara — ver o detalhe de cada ponto na seção 13.
 | Agente de código | **Claude Code** | É o que você instalou e vem usando desde o E02 |
 | Linguagem/framework | **Next.js + TypeScript + React** | A base de todo código que o seu agente vai gerar |
 | Banco de dados | **Supabase** (Postgres + Auth + RLS) | É onde todo o seu dado mora a partir do E05 |
-| Hospedagem | **Vercel** (ou a plataforma que o professor indicar) | Confirme com o professor antes do E11 |
+| Hospedagem | **Vercel** (ou a plataforma que o professor indicar) | Confirme com o professor antes do E10 |
 | Versionamento | **Git + GitHub**, dois repositórios separados | Você aprende isso no E04, e vê a divisão em dois repositórios na seção 10 |
 | Automação | **n8n Cloud** | Introduzido no E06, aprofundado no E08 e E09 |
 | Telas (alternativa) | **Lovable**, conectado ao mesmo Supabase | Caminho B do E05, se preferir |
-| Construção de MCP | **Claude Code / SDK de MCP** | É o que você constrói no E10 |
+| Construção de MCP | **Claude Code / SDK de MCP** | É o que você constrói no E11 |
 
 **Regra de ouro:** antes de adotar qualquer ferramenta nova, depois do
 curso ou durante ele, responda às **três perguntas do E01** — onde o dado
@@ -292,13 +292,13 @@ coisa.
 
 ### As ferramentas MCP que você vai expor
 
-No E10 você expõe ao seu agente ferramentas que ele passa a poder
+No E11 você expõe ao seu agente ferramentas que ele passa a poder
 **executar**, não só descrever. Pelo menos uma é obrigatória; a segunda é
 sugestão.
 
 | Ferramenta | O que ela recebe | O que ela devolve | Autenticação | Você precisa construir? |
 |---|---|---|---|---|
-| `criar_tarefa` | `cliente_id`, `descricao`, `prazo`, `prioridade` | id da tarefa criada + link do seu CRM | Token pessoal, nunca direto no código | **Sim** — mínimo do E10 |
+| `criar_tarefa` | `cliente_id`, `descricao`, `prazo`, `prioridade` | id da tarefa criada + link do seu CRM | Token pessoal, nunca direto no código | **Sim** — mínimo do E11 |
 | `resumo_mensal_cliente` | `cliente_id`, `mes` | Texto de resumo a partir de `interacao` e `posicao` do período | Token pessoal | Não — é a sugestão do pré-work, mas pode trocar por outra da sua rotina |
 
 **Toda ferramenta que você construir segue a mesma anatomia:** nome,
@@ -323,8 +323,8 @@ não se preocupe se ainda não chegou lá.
 | **E07** | Dashboard (4 indicadores padrão + SGS) **+ 1 indicador e 1 alerta extra, da sua escolha** (seção 13); fluxo `carga-alerta-cvm358` | `alerta` (schema + dados); consultas sobre `posicao` |
 | **E08** | Fluxo `transcricao-interacao`: identifica cliente → gera interação (rascunho) → extrai tarefas (rascunho). Para na revisão | `interacao`, `tarefa` (como rascunho) |
 | **E09** | Ponto de revisão humana ativo (só no caminho crítico); coluna `origem` em uso; fluxo `reativacao-rede` | `interacao`, `tarefa`, `alerta` (coluna `origem`) |
-| **E10** | MCP próprio — `criar_tarefa` obrigatória **+ ao menos 1 ferramenta da sua escolha** (seção 13); segredos em variável de ambiente; backup testado | Nenhuma tabela nova — infraestrutura |
-| **E11** | Sistema publicado no seu domínio, variáveis de ambiente em produção, DNS, SSL | Deploy — nenhuma tabela nova |
+| **E10** | Sistema publicado no seu domínio, variáveis de ambiente em produção, DNS, SSL | Deploy — nenhuma tabela nova |
+| **E11** | MCP próprio — `criar_tarefa` obrigatória **+ ao menos 1 ferramenta da sua escolha** (seção 13); segredos em variável de ambiente; backup testado | Nenhuma tabela nova — infraestrutura |
 
 ## 8. As regras de governança de IA que você segue sempre
 
@@ -392,7 +392,7 @@ a outra:
 |---|---|---|
 | Art. 16 | Informação verdadeira, completa, consistente, não indutora de erro | As regras de gráfico que você segue no E07; a regra de citação do E03 |
 | Art. 17 | Sistema auditável; automação não mitiga a sua responsabilidade | O ponto de revisão humana que você constrói no E09; o código fica nos seus repositórios, não num produto fechado |
-| Art. 23 | Guarda mínima de 5 anos da documentação que fundamentou recomendações | A retenção de dado que você mantém (não "apague o quanto antes"); a coluna `origem`; o backup que você testa no E10 |
+| Art. 23 | Guarda mínima de 5 anos da documentação que fundamentou recomendações | A retenção de dado que você mantém (não "apague o quanto antes"); a coluna `origem`; o backup que você testa no E11 |
 
 **Instrução CVM 358**
 
@@ -524,7 +524,7 @@ Nada gerado por IA vai ao cliente sem minha revisão.
 Todo registro criado por fluxo automatizado grava `origem`.
 
 ## Segredos
-[do E10] Segredo nunca vai no repositório. Variável de ambiente sempre.
+[do E11] Segredo nunca vai no repositório. Variável de ambiente sempre.
 Chave service_role nunca sai do servidor.
 
 ## Operações
@@ -556,8 +556,8 @@ Chave service_role nunca sai do servidor.
 | E07 | Seus 4 indicadores calculam sobre `posicao`; cada indicador mostra de quando é o dado; seu alerta passou pelos 3 critérios (existe ação, você quer saber hoje, não dispara demais) |
 | E08 | Seu fluxo roda completo até o ponto de parada; rodar a mesma transcrição duas vezes não duplica; você commitou o `.json` do fluxo |
 | E09 | O nó de revisão humana só aparece no caminho crítico; `origem` está preenchida em todo registro criado por fluxo |
-| E10 | Seu MCP é chamável pelo agente; segredos estão fora dos dois repositórios; você restaurou o backup ao menos uma vez em teste |
-| E11 | Seu sistema está no ar, no seu domínio; as variáveis estão cadastradas na plataforma; o SSL está ativo |
+| E10 | Seu sistema está no ar, no seu domínio; as variáveis estão cadastradas na plataforma; o SSL está ativo |
+| E11 | Seu MCP é chamável pelo agente; segredos estão fora dos dois repositórios; você restaurou o backup ao menos uma vez em teste |
 
 ## 12. Como montar os seus dois repositórios, passo a passo
 
@@ -640,7 +640,7 @@ Chave service_role nunca sai do servidor.
     git push -u origin main
     ```
 
-12. **Publique na plataforma gerenciada** (só no E11)
+12. **Publique na plataforma gerenciada** (só no E10)
     - Conecte o repositório `consultor-mont` à Vercel (ou equivalente)
     - Cadastre as variáveis de ambiente nas configurações do projeto
     - Aponte o domínio que você registrou para a plataforma
@@ -660,8 +660,8 @@ PRD:
 | E07 | 1 indicador extra no seu dashboard + 1 alerta extra, da sua escolha | Os 4 indicadores padrão, o SGS, o alerta CVM 358, o schema |
 | E08 | — | Fluxo de transcrição completo |
 | E09 | — | Revisão humana, reativação de rede |
-| E10 | Ao menos 1 ferramenta MCP da sua escolha (ex.: `criar_tarefa`, `resumo_mensal_cliente`, ou outra da sua rotina) | A arquitetura de MCP, a regra de segredos |
-| E11 | O conteúdo da sua apresentação final | O processo de publicação, DNS e SSL |
+| E10 | O conteúdo da sua apresentação final | O processo de publicação, DNS e SSL |
+| E11 | Ao menos 1 ferramenta MCP da sua escolha (ex.: `criar_tarefa`, `resumo_mensal_cliente`, ou outra da sua rotina) | A arquitetura de MCP, a regra de segredos |
 
 **As seções 1, 2 e 4 deste PRD não mudam entre o E07 e o E11.** Você ainda
 constrói o mesmo sistema da turma; o que varia são só os pontos marcados
@@ -709,5 +709,5 @@ próxima coisa sozinho.
 - [.] E07 — Dashboard, APIs e Alertas
 - [.] E08 — Automação e Fluxo de Transcrição
 - [.] E09 — Revisão Humana e Reativação de Rede
-- [.] E10 — MCP Próprio e Operação
-- [.] E11 — Publicação, DNS e Apresentação Final
+- [.] E10 — Publicação, DNS e Apresentação Final
+- [.] E11 — MCP Próprio e Operação
