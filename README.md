@@ -37,8 +37,8 @@ materiais/
 | 07 | `encontro-07` | Interfaces e Vibe Coding |
 | 08 | `encontro-08` | Automação e Fluxo de Transcrição |
 | 09 | `encontro-09` | Revisão Humana e Reativação de Rede |
-| 10 | `encontro-10` | MCP Próprio e Operação |
-| 11 | `encontro-11` | Publicação, DNS e Apresentação Final |
+| 10 | `encontro-10` | Publicação, DNS e Apresentação Final |
+| 11 | `encontro-11` | MCP Próprio e Operação |
 
 ## Fluxo de trabalho
 
