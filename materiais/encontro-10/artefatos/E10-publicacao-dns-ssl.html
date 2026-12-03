@@ -25,6 +25,10 @@
   .tab-panel { display:none; animation:fadeIn .25s ease; } .tab-panel.active { display:block; }
   @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
   .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:12px 0; }
+  .card.ico { display:flex; align-items:flex-start; gap:14px; }
+  .card.ico svg { flex:0 0 auto; color:var(--accent); margin-top:2px; }
+  .st .icn { color:var(--accent); margin-bottom:6px; }
+  .st .icn.auto { color:var(--accent-2); }
   .callout { background:var(--panel); border-left:4px solid var(--accent); border-radius:8px; padding:16px 20px; margin:16px 0; }
   .callout.warn{border-left-color:var(--warn);} .callout.danger{border-left-color:var(--danger);}
   .callout b{color:var(--accent);} .callout.warn b{color:var(--warn);} .callout.danger b{color:var(--danger);}
@@ -41,6 +45,10 @@
   .st { flex:1 1 0; min-width:130px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; }
   .st .t { font-weight:700; } .st .d { color:var(--muted); font-size:12.5px; margin-top:4px; }
   .pipe .ar { color:var(--muted); font-size:20px; padding:0 4px; }
+  .pipe .st .who { display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.02em;
+    text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:var(--muted); }
+  .pipe .st .who.you { color:var(--accent); border:1px solid rgba(110,168,254,.35); }
+  .pipe .st .who.auto { color:var(--accent-2); border:1px solid rgba(126,231,135,.35); }
   @media(max-width:760px){ .pipe{flex-direction:column;} .pipe .ar{transform:rotate(90deg);} .lp{grid-template-columns:1fr;} }
   footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); padding-top:16px; }
 
@@ -70,14 +78,19 @@
   <section class="tab-panel active" id="noar" role="tabpanel">
     <h2>O que falta para "estar no ar"</h2>
     <p>Hoje o sistema roda quando você digita <code>npm run dev</code> e só vive enquanto o terminal está aberto. Fechou o notebook, morreu. Estar no ar são três coisas que ainda não existem:</p>
-    <div class="card">1 · O código mora num lugar que <b>não é a sua máquina</b> (GitHub).</div>
-    <div class="card">2 · Alguém executa esse código <b>24h, sem você</b> (a plataforma).</div>
-    <div class="card">3 · Um <b>endereço que você controla</b> aponta para ele (seu domínio, via DNS).</div>
-    <p class="sub">O encontro entrega as três, nessa ordem.</p>
-    <div class="callout danger">
-      <b>Prazo inegociável:</b> registre o domínio <b>pelo menos 5 dias antes</b>. A propagação de DNS leva de minutos a horas
-      e não dá para acelerar na aula. Domínio comprado no dia <b>não fica pronto no dia</b>. (Plano B: apresentar no endereço temporário da plataforma.)
+    <div class="card ico">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+      <div>1 · O código mora num lugar que <b>não é a sua máquina</b>.</div>
     </div>
+    <div class="card ico">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <div>2 · Alguém executa esse código <b>24h, sem você</b> (a plataforma).</div>
+    </div>
+    <div class="card ico">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div>3 · Um <b>endereço que você controla</b> aponta para ele (seu domínio, via DNS).</div>
+    </div>
+    <p class="sub">O encontro entrega as três, nessa ordem.</p>
   </section>
 
   <section class="tab-panel" id="localprod" role="tabpanel">
@@ -106,16 +119,44 @@
   <section class="tab-panel" id="publicar" role="tabpanel">
     <h2>Publicar: GitHub → plataforma → build</h2>
     <p class="sub">Você não configura servidor. Assina três serviços prontos: GitHub guarda o código, a plataforma executa, o registrador diz quem é dono do endereço.</p>
-    <div class="pipe">
-      <div class="st"><div class="t">git push</div><div class="d">repo local → GitHub</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">Conectar plataforma</div><div class="d">Vercel/Netlify/Render ao repo</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">Build</div><div class="d">prepara os arquivos</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">No ar</div><div class="d">nome.vercel.app (temporário)</div></div>
+
+    <div class="callout">
+      <b>Pense como despachar uma encomenda:</b> você embala e leva até a agência — isso é o <code>git push</code> mandando seu código pro GitHub.
+      Uma única vez, você contrata uma transportadora que roda <b>24 horas por dia</b> e pega automaticamente qualquer pacote novo que chegar — isso é conectar a plataforma ao repositório.
+      Antes de sair pra entrega, ela confere e reembala tudo pra não atrasar ninguém — isso é o build. Só depois disso o pacote está disponível pra quem for buscar — está no ar.
     </div>
-    <div class="callout"><b>O que é o build:</b> a plataforma prepara seus arquivos para serem servidos rápido (junta, comprime, otimiza). Se falhar, a versão anterior continua no ar — build quebrado não derruba o que já estava publicado.</div>
+
+    <div class="pipe">
+      <div class="st">
+        <svg class="icn" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/><path d="M12 12V5M9 8l3-3 3 3"/></svg>
+        <div class="t">git push</div><div class="d">repo local → GitHub</div><span class="who you">você faz</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="15" width="18" height="6" rx="1"/><circle cx="7" cy="6" r="0.9" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <div class="t">Conectar plataforma</div><div class="d">Vercel/Netlify/Render ao repo</div><span class="who you">você faz (1×)</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn auto" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></svg>
+        <div class="t">Build</div><div class="d">prepara os arquivos</div><span class="who auto">automático</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn auto" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+        <div class="t">No ar</div><div class="d">nome.vercel.app (temporário)</div><span class="who auto">automático</span>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Etapa</th><th>Quem faz</th><th>Como você sabe que deu certo</th></tr>
+      <tr><td><code>git push</code></td><td>Você, a cada mudança</td><td>O commit novo aparece no GitHub</td></tr>
+      <tr><td>Conectar plataforma</td><td>Você, uma única vez</td><td>A plataforma mostra o repositório conectado</td></tr>
+      <tr><td>Build</td><td>A plataforma, sozinha, a cada <code>push</code> na <code>main</code></td><td>O log termina sem erro — "Build successful"</td></tr>
+      <tr><td>No ar</td><td>A plataforma</td><td>O link temporário abre e mostra sua aplicação</td></tr>
+    </table>
+
+    <div class="callout"><b>O que é o build, de fato:</b> é a transportadora reembalando o que você mandou — confere, organiza, comprime — pra chegar rápido e inteiro em qualquer navegador. Se essa reembalagem falhar, a entrega anterior continua circulando normalmente: <b>build quebrado não derruba o que já estava publicado</b>.</div>
     <div class="callout warn"><b>Aqui o branch do E04 ganha consequência:</b> <code>main</code> é o que está no ar. Mexer direto em <code>main</code> publica o erro. Trabalhar num branch e só levar para <code>main</code> o que funciona deixa de ser conceito e vira proteção.</div>
     <p class="sub">Build falhou? Mesmo protocolo do E02: ler o log → copiar → colar no agente → chamar o monitor após duas tentativas.</p>
   </section>
