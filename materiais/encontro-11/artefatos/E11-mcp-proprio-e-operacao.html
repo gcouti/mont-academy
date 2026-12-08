@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E11 — MCP Próprio e Operação</title>
+<title>E11 — MCP Próprio</title>
 <style>
   :root { --bg:#0f1115; --panel:#181b22; --panel-2:#1f232c; --term:#0b0d12; --ink:#e8eaed; --muted:#9aa3b2;
     --accent:#6ea8fe; --accent-2:#7ee787; --warn:#f0b429; --danger:#ff7a7a; --border:#2a2f3a; --danger-bg:#12100E; }
@@ -11,13 +11,13 @@
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:var(--bg); color:var(--ink); line-height:1.55; padding:40px 24px 80px; }
-  .wrap { max-width:1040px; margin:0 auto; }
+  .wrap { max-width:1060px; margin:0 auto; }
   .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px; }
   h1 { font-size:32px; margin:6px 0 8px; } .sub { color:var(--muted); font-size:17px; }
   h2 { font-size:22px; margin:34px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border); }
   h3 { font-size:16px; margin:20px 0 8px; }
   code { font-family:"SF Mono",Menlo,Consolas,monospace; }
-  p code,li code,td code { background:var(--panel-2); padding:2px 6px; border-radius:4px; color:var(--accent-2); font-size:13.5px; }
+  p code,li code,td code,h3 code { background:var(--panel-2); padding:2px 6px; border-radius:4px; color:var(--accent-2); font-size:13.5px; }
   .tabs { display:flex; gap:6px; margin:22px 0 10px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
   .tab-btn { background:transparent; border:none; color:var(--muted); font:inherit; font-weight:600; font-size:15px;
     padding:12px 16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
@@ -25,6 +25,8 @@
   .tab-panel { display:none; animation:fadeIn .25s ease; } .tab-panel.active { display:block; }
   @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
   .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:12px 0; }
+  .card.ico { display:flex; align-items:flex-start; gap:14px; }
+  .card.ico svg { flex:0 0 auto; color:var(--accent); margin-top:2px; }
   .callout { background:var(--panel); border-left:4px solid var(--accent); border-radius:8px; padding:16px 20px; margin:16px 0; }
   .callout.warn{border-left-color:var(--warn);} .callout.danger{border-left-color:var(--danger);}
   .callout b{color:var(--accent);} .callout.warn b{color:var(--warn);} .callout.danger b{color:var(--danger);}
@@ -36,13 +38,23 @@
   .term-bar { background:var(--panel-2); padding:7px 12px; display:flex; gap:6px; align-items:center; border-bottom:1px solid var(--border); }
   .term-bar i { width:11px;height:11px;border-radius:50%; } .term-bar i:nth-child(1){background:#ff5f56;} .term-bar i:nth-child(2){background:#ffbd2e;} .term-bar i:nth-child(3){background:#27c93f;}
   .term-bar span { margin-left:8px; color:var(--muted); font-size:12px; font-family:"SF Mono",monospace; }
-  .term-body { padding:14px 16px; font-family:"SF Mono",monospace; font-size:13px; white-space:pre-wrap; }
-  .term-body .c{color:var(--muted);} .term-body .bad{color:var(--danger);} .term-body .ok{color:var(--accent-2);}
+  .term-body { padding:14px 16px; font-family:"SF Mono",monospace; font-size:12.5px; white-space:pre-wrap; overflow-x:auto; }
+  .term-body .c{color:var(--muted);} .term-body .k{color:var(--accent);} .term-body .s{color:var(--accent-2);}
   .pipe { display:flex; align-items:center; gap:0; flex-wrap:wrap; margin:16px 0; }
-  .st { flex:1 1 0; min-width:120px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; }
+  .st { flex:1 1 0; min-width:130px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; }
   .st .t { font-weight:700; } .st .d { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .st .icn { color:var(--accent); margin-bottom:6px; } .st .icn.auto { color:var(--accent-2); }
   .pipe .ar { color:var(--muted); font-size:20px; padding:0 4px; }
-  @media(max-width:760px){ .pipe{flex-direction:column;} .pipe .ar{transform:rotate(90deg);} }
+  .pipe .st .who { display:inline-block; margin-top:8px; font-size:10.5px; font-weight:700; letter-spacing:.02em;
+    text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:var(--muted); }
+  .pipe .st .who.you { color:var(--accent); border:1px solid rgba(110,168,254,.35); }
+  .pipe .st .who.auto { color:var(--accent-2); border:1px solid rgba(126,231,135,.35); }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  .cmp .c { border-radius:10px; padding:16px; border:1px solid var(--border); }
+  .cmp .api { border-left:4px solid var(--muted); } .cmp .mcp { border-left:4px solid var(--accent-2); }
+  .cmp h3 { margin:0 0 8px; } .cmp .mcp h3 { color:var(--accent-2); }
+  .cmp ul { margin:0; padding-left:18px; font-size:13.5px; } .cmp li { margin:5px 0; }
+  @media(max-width:760px){ .pipe{flex-direction:column;} .pipe .ar{transform:rotate(90deg);} .cmp{grid-template-columns:1fr;} }
   .note { font-size:12.5px; color:var(--muted); background:var(--panel-2); border:1px dashed var(--border); border-radius:8px; padding:10px 14px; margin:14px 0; }
   footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); padding-top:16px; }
 
@@ -57,92 +69,181 @@
 <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">🌙 Escuro</button>
 
 <div class="wrap">
-  <div class="eyebrow">Encontro 11 · MCP Próprio e Operação</div>
-  <h1>Segredos, backup testado e suas ferramentas expostas ao agente</h1>
-  <p class="sub">Tornar o sistema operável: segredo nunca no repositório, backup que você já restaurou, monitoramento no ar — e um MCP que expõe suas ferramentas. Uma ferramenta bem exposta poupa cinco prompts.</p>
-
-  <div class="note">⚠️ A nota-fonte deste encontro não estava disponível nas anotações no momento da geração. Este artefato foi reconstruído a partir das referências ao E11 nos demais encontros (E04 <code>.gitignore</code>, E05 backup/restauração, E09 chave no servidor, E10 token do MCP e segredos). Revise/ajuste quando a nota original voltar.</p>
+  <div class="eyebrow">Encontro 11 · MCP Próprio</div>
+  <h1>Dar ferramentas ao seu agente, não só arquivos</h1>
+  <p class="sub">O que é o MCP, no que ele difere de uma API comum, como fica a caixa de ferramentas do seu CRM, e onde esse servidor mora de verdade — e como o agente chega até ele.</p>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="segredos">Segredos</button>
-    <button class="tab-btn" data-tab="backup">Backup testado</button>
-    <button class="tab-btn" data-tab="monitor">Monitoramento</button>
-    <button class="tab-btn" data-tab="mcp">MCP próprio</button>
+    <button class="tab-btn active" data-tab="oque">O que é MCP</button>
+    <button class="tab-btn" data-tab="api">MCP × API</button>
+    <button class="tab-btn" data-tab="ferramentas">Suas ferramentas (CRM)</button>
+    <button class="tab-btn" data-tab="criar">Criar e configurar</button>
   </nav>
 
-  <section class="tab-panel active" id="segredos" role="tabpanel">
-    <h2>Segredo nunca vai no repositório</h2>
-    <p>Chave de API, token, senha de banco — são <b>segredos</b>. O lugar deles é um arquivo <code>.env</code> (local) e as configurações da plataforma (produção), <b>nunca</b> o git.</p>
-    <table>
-      <tr><th>Onde o segredo mora</th><th>Como protege</th></tr>
-      <tr><td>Arquivo <code>.env</code> (local)</td><td>Listado no <code>.gitignore</code> — o git o ignora e ele nunca é commitado</td></tr>
-      <tr><td>Configurações da plataforma (produção)</td><td>Cadastrado à mão, uma vez (E10)</td></tr>
-      <tr><td>No código</td><td class="" style="color:var(--danger)">Nunca. Chave no código = chave vazada</td></tr>
-    </table>
-    <div class="term-box">
-      <div class="term-bar"><i></i><i></i><i></i><span>.gitignore</span></div>
-      <div class="term-body"><span class="c"># segredos nunca sobem</span>
-.env
-.env.local
-*.pem
-<span class="c"># dependências e build</span>
-node_modules/
-dist/</div>
-    </div>
-    <div class="callout danger">
-      <b>Chave pública (anon) ≠ chave secreta (service role).</b> A anon pode ir ao navegador — é o RLS do E05 que a torna segura.
-      A service role ignora RLS e <b>nunca</b> vai ao navegador nem ao repositório. A chamada de IA e as chaves ficam no <b>servidor</b>, não no navegador (E09).
-    </div>
-    <div class="callout warn">
-      <b>Se vazou, rotacione.</b> Chave que foi parar num commit (mesmo apagado depois) está comprometida — gere uma nova e invalide a antiga. Apagar o commit não basta: o histórico do git guarda tudo.
-    </div>
-  </section>
+  <section class="tab-panel active" id="oque" role="tabpanel">
+    <h2>MCP: o agente ganha ferramentas, não só texto</h2>
+    <p>Até agora o seu agente trabalhava lendo e escrevendo <b>arquivos</b> — o <code>CLAUDE.md</code>, a wiki, o código. O <b>MCP</b> (<i>Model Context Protocol</i>) é um protocolo aberto que deixa você <b>expor ações nomeadas</b> — "buscar cliente", "criar tarefa" — que o agente descobre sozinho e chama quando precisa, sem você explicar o passo a passo em cada conversa.</p>
 
-  <section class="tab-panel" id="backup" role="tabpanel">
-    <h2>Backup só é backup depois que você restaurou</h2>
-    <p>O Supabase tem backup automático. Mas <b>backup que nunca foi restaurado é uma promessa, não uma garantia</b> — você só sabe que funciona no dia em que testa.</p>
-    <div class="pipe">
-      <div class="st"><div class="t">Backup existe</div><div class="d">automático no Supabase</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">Restaurar num teste</div><div class="d">num projeto separado</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">Conferir</div><div class="d">os dados vieram inteiros?</div></div>
-      <div class="ar">→</div>
-      <div class="st"><div class="t">Agora é garantia</div></div>
-    </div>
     <div class="callout">
-      <b>O que definir no E11:</b> a retenção (por quanto tempo guardar — lembre do art. 23 CVM 19, mínimo 5 anos para o que fundamentou recomendação) e a frequência com que você <b>testa a restauração</b>, não só que ela existe.
+      <b>A analogia que já vale desde o E03:</b> MCP é o <b>USB-C das ferramentas de IA</b>. Antes, cada integração era um cabo proprietário — um jeito diferente de conectar cada sistema a cada assistente. Com um protocolo padrão, a mesma ferramenta serve a qualquer agente que fale MCP, e o mesmo agente conecta em qualquer ferramenta que exponha MCP.
     </div>
-    <div class="callout warn"><b>Teste destrutivo não se faz no banco de produção</b> (E10). Para testar restauração ou qualquer coisa que apaga, use um projeto Supabase separado.</div>
-  </section>
 
-  <section class="tab-panel" id="monitor" role="tabpanel">
-    <h2>Monitoramento: saber que quebrou antes do cliente</h2>
-    <p>Sistema que roda sozinho (os fluxos do E06/E08/E09) precisa <b>avisar quando falha</b> — senão você descobre pelo cliente, que é o pior momento.</p>
+    <h3>As três peças</h3>
     <table>
-      <tr><th>Pergunta de operação</th><th>O que responde</th></tr>
-      <tr><td>O fluxo agendado rodou hoje?</td><td>Registro de execução (quantas linhas, quando) — E06</td></tr>
-      <tr><td>Algum nó falhou?</td><td>Tratamento de erro que manda e-mail, nunca falha em silêncio</td></tr>
-      <tr><td>A API externa está no ar?</td><td>Cache + indicação de "dado de ontem" — E07</td></tr>
-      <tr><td>O site está de pé?</td><td>Monitor de disponibilidade (uptime)</td></tr>
+      <tr><th>Peça</th><th>O que é</th><th>No seu sistema</th></tr>
+      <tr><td><b>Servidor MCP</b></td><td>O programa que <b>expõe</b> as ferramentas</td><td>O código que você escreve e roda — este encontro</td></tr>
+      <tr><td><b>Cliente MCP</b></td><td>Quem <b>consome</b> — descobre e chama as ferramentas</td><td>Claude Code, Claude Desktop, seu agente</td></tr>
+      <tr><td><b>Ferramenta (<i>tool</i>)</b></td><td>Ação nomeada, com nome, descrição, entrada e saída</td><td><code>criar_tarefa</code>, <code>buscar_cliente</code>…</td></tr>
     </table>
-    <div class="callout"><b>A régua:</b> toda automação que roda sem plateia precisa de um aviso quando falha. Alerta de operação segue os mesmos três critérios do E07 — nasce com filtro apertado, só dispara no que exige ação.</div>
-  </section>
 
-  <section class="tab-panel" id="mcp" role="tabpanel">
-    <h2>MCP: expor as suas ferramentas ao agente</h2>
-    <p>Até agora o agente trabalhava sobre arquivos. O <b>MCP</b> (Model Context Protocol) deixa você <b>expor ferramentas</b> — "buscar cliente", "criar interação", "rodar o importador" — que o agente chama direto, sem você explicar o passo a passo toda vez.</p>
-    <div class="callout"><b>Uma ferramenta bem exposta poupa cinco prompts.</b> Em vez de descrever "abra o banco, filtre por nome, monte o SQL…", você expõe <code>buscar_cliente(nome)</code> uma vez e o agente usa sempre.</div>
-    <table>
-      <tr><th>Sem MCP</th><th>Com MCP</th></tr>
-      <tr><td>Você explica o processo a cada conversa</td><td>A ferramenta existe e o agente a chama</td></tr>
-      <tr><td>O agente remonta o SQL toda vez (e pode errar)</td><td>A ferramenta faz sempre do jeito certo</td></tr>
-      <tr><td>Cada passo é um prompt</td><td>Um nome de ferramenta resolve</td></tr>
-    </table>
-    <h3>O MCP da Mont</h3>
-    <p>Além do seu MCP próprio, a Mont expõe ferramentas suas (catálogo, Solidez Bancária, Wealth Plan). Conectar o MCP da Mont dá ao seu agente acesso às ferramentas da casa — o mesmo princípio, outra fonte.</p>
+    <h3>Como a conversa entre os dois acontece</h3>
+    <div class="pipe">
+      <div class="st">
+        <svg class="icn" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+        <div class="t">Você descreve</div><div class="d">nome, entrada, saída, quando usar</div><span class="who you">você faz (1×)</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="15" width="18" height="6" rx="1"/><circle cx="7" cy="6" r="0.9" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <div class="t">Servidor expõe</div><div class="d">responde "tools/list"</div><span class="who auto">automático</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn auto" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        <div class="t">Agente descobre</div><div class="d">lê nome + descrição de cada uma</div><span class="who auto">automático</span>
+      </div>
+      <div class="ar">→</div>
+      <div class="st">
+        <svg class="icn auto" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        <div class="t">Agente chama</div><div class="d">"tools/call" com os argumentos</div><span class="who auto">automático</span>
+      </div>
+    </div>
+
     <div class="callout warn">
-      <b>A ferramenta herda as regras, não as dispensa.</b> Um MCP que escreve no banco respeita o RLS do E05 e a revisão do E09. Expor ferramenta não é abrir atalho para a IA decidir — é dar à IA um jeito seguro de fazer o que você já aprovaria.
+      <b>A descrição é a parte subestimada.</b> O agente decide se e quando chamar uma ferramenta lendo só o <b>nome</b> e a <b>descrição</b> dela — não o código por trás. Descrição vaga ("cria tarefa") não é chamada, ou é chamada na hora errada. Isto é a mesma anatomia de um bom prompt, do E03, agora aplicada à ferramenta.
+    </div>
+  </section>
+
+  <section class="tab-panel" id="api" role="tabpanel">
+    <h2>MCP não substitui API — ensina o agente a usá-la</h2>
+    <p>É a dúvida mais comum: se você já tem uma API (ou o próprio Supabase), por que criar um MCP? A diferença não é <i>o que faz o trabalho</i> — muitas vezes é o <b>mesmo</b> código por baixo. A diferença é <b>quem decide quando chamar</b>, e <b>como o agente fica sabendo que aquilo existe</b>.</p>
+
+    <div class="cmp">
+      <div class="c api"><h3>API comum</h3><ul>
+        <li>Você escreve o código que chama o endpoint</li>
+        <li>O agente só sabe da API se você explicar, no prompt, toda vez</li>
+        <li>Formato da chamada: o que a API escolher (REST, GraphQL…)</li>
+        <li>Serve qualquer cliente: app, outro servidor, um script seu</li></ul></div>
+      <div class="c mcp"><h3>Ferramenta MCP</h3><ul>
+        <li>Você descreve a ferramenta <b>uma vez</b> (nome, entrada, saída, quando usar)</li>
+        <li>O agente <b>descobre sozinho</b> o que existe, e decide quando chamar</li>
+        <li>Formato da chamada: padronizado pelo protocolo MCP (JSON-RPC)</li>
+        <li>Serve especificamente quem fala MCP — um agente de IA</li></ul></div>
+    </div>
+
+    <table>
+      <tr><th></th><th>API comum</th><th>Ferramenta MCP</th></tr>
+      <tr><td><b>Quem chama</b></td><td>Seu código, no momento que você escreveu</td><td>O agente, sozinho, quando julga necessário</td></tr>
+      <tr><td><b>Como o agente sabe que existe</b></td><td>Você explica no prompt, de novo a cada conversa</td><td>O agente pergunta "quais ferramentas eu tenho?" (<code>tools/list</code>)</td></tr>
+      <tr><td><b>Onde mora o "quando usar"</b></td><td>Na sua cabeça, ou reescrito no prompt</td><td>Na descrição da ferramenta — escrita uma vez</td></tr>
+      <tr><td><b>Exemplo</b></td><td><code>GET /clientes?nome=Maria</code></td><td><code>buscar_cliente({"nome":"Maria"})</code></td></tr>
+    </table>
+
+    <div class="callout">
+      <b>Por baixo do capô, as duas coisas convivem.</b> O seu servidor MCP, na hora de rodar <code>criar_tarefa</code>, normalmente está chamando a <b>mesma API</b> do Supabase que o resto do sistema usa. MCP não troca a API por outra coisa — é uma camada em cima, pensada para quem consome é um agente de IA, não uma tela.
+    </div>
+    <div class="callout warn">
+      <b>Uma ferramenta bem exposta poupa cinco prompts.</b> Em vez de descrever "abra o banco, filtre por nome, monte o SQL…" toda vez, você expõe <code>buscar_cliente(nome)</code> uma única vez e o agente usa sempre — do jeito certo, sempre.
+    </div>
+  </section>
+
+  <section class="tab-panel" id="ferramentas" role="tabpanel">
+    <h2>A caixa de ferramentas do seu CRM</h2>
+    <p>Toda ferramenta segue a mesma anatomia: <b>nome</b>, <b>descrição explícita de quando usar</b>, <b>entrada</b>, <b>saída</b>, <b>autenticação</b>. É nela que a "visão CRM" aparece — cada ferramenta espelha uma ação que você já faz hoje, manualmente, dentro do <code>consultor-mont</code>.</p>
+
+    <table>
+      <tr><th>Ferramenta</th><th>Recebe</th><th>Devolve</th><th>Quando o agente deve chamar</th></tr>
+      <tr><td><code>buscar_cliente</code></td><td><code>nome</code> ou <code>documento</code></td><td>Dados cadastrais + faixa de patrimônio</td><td>Sempre que precisar localizar um cliente específico</td></tr>
+      <tr><td><code>criar_tarefa</code></td><td><code>cliente_id</code>, <code>descricao</code>, <code>prazo</code>, <code>prioridade</code></td><td>Id da tarefa criada + link do CRM</td><td>Surgiu uma ação pendente pro cliente — <b>obrigatória</b> (seção 6 do PRD)</td></tr>
+      <tr><td><code>resumo_mensal_cliente</code></td><td><code>cliente_id</code>, <code>mes</code></td><td>Texto-resumo a partir de <code>interacao</code> + <code>posicao</code> do período</td><td>Antes de uma reunião ou follow-up — sugestão do pré-work</td></tr>
+      <tr><td><code>listar_oportunidades</code></td><td><code>cliente_id</code> (opcional), <code>estagio</code> (opcional)</td><td>Lista de oportunidades em aberto</td><td>O consultor pergunta "o que está pendente com esse cliente?"</td></tr>
+    </table>
+
+    <h3>Como uma ferramenta é descrita no código</h3>
+    <div class="term-box">
+      <div class="term-bar"><i></i><i></i><i></i><span>mcp-server/tools/criar-tarefa.js</span></div>
+      <div class="term-body"><span class="c">// nome, descrição e schema de entrada — é o que o agente lê</span>
+server.tool(
+  <span class="s">"criar_tarefa"</span>,
+  <span class="s">"Cria uma tarefa pendente para um cliente. Use sempre que</span>
+  <span class="s">surgir uma ação futura necessária."</span>,
+  {
+    cliente_id: z.string(),
+    descricao: z.string(),
+    prazo: z.string(),
+    prioridade: z.enum([<span class="s">"baixa"</span>, <span class="s">"media"</span>, <span class="s">"alta"</span>]),
+  },
+  <span class="k">async</span> ({ cliente_id, descricao, prazo, prioridade }) => {
+    <span class="c">// aqui dentro é a MESMA chamada ao Supabase que uma tela faria</span>
+    <span class="k">const</span> { data } = <span class="k">await</span> supabase
+      .from(<span class="s">"tarefa"</span>)
+      .insert({ cliente_id, descricao, prazo, prioridade, origem: <span class="s">"mcp"</span> })
+      .select().single();
+    <span class="k">return</span> { content: [{ type: <span class="s">"text"</span>, text: <span class="s">`Tarefa ${data.id} criada.`</span> }] };
+  }
+);</div>
+    </div>
+
+    <div class="callout warn">
+      <b>A ferramenta herda as regras, não as dispensa.</b> <code>criar_tarefa</code> grava com <code>origem</code> preenchida (regra do E09), e qualquer leitura respeita o RLS do E05 — o <code>owner_id</code> continua filtrando quem vê o quê. Expor ferramenta não é abrir atalho para a IA decidir; é dar à IA um jeito seguro de fazer o que você já aprovaria.
+    </div>
+  </section>
+
+  <section class="tab-panel" id="criar" role="tabpanel">
+    <h2>Onde o MCP mora, e como o agente chega até ele</h2>
+    <p>Você não precisa de um serviço novo para começar: um servidor MCP é só um programa Node.js que fala o protocolo. Para desenvolvimento, ele roda <b>no seu próprio computador</b>, chamado automaticamente pelo Claude Code quando você abre o projeto.</p>
+
+    <table>
+      <tr><th>Modo</th><th>Onde fica</th><th>Quando usar</th></tr>
+      <tr><td><b>Local (<code>stdio</code>)</b></td><td>Roda na sua máquina; o Claude Code o inicia e conversa com ele por entrada/saída padrão</td><td>Enquanto você desenvolve, e para ferramentas de uso só seu</td></tr>
+      <tr><td><b>Remoto (HTTP/SSE)</b></td><td>Hospedado numa plataforma (a mesma do E10), com uma URL própria</td><td>Quando outro agente, ou outra pessoa da equipe, também precisa acessar</td></tr>
+    </table>
+
+    <h3>1 · Escrever o servidor</h3>
+    <p>Peça ao seu agente para montar a estrutura com o SDK oficial do MCP (<code>@modelcontextprotocol/sdk</code>) dentro do próprio repositório <code>consultor-mont</code> — uma pasta <code>mcp-server/</code>, um arquivo de entrada que registra cada ferramenta e sobe um transporte <code>stdio</code>.</p>
+
+    <h3>2 · Registrar no Claude Code</h3>
+    <p>O Claude Code (e o Claude Desktop) descobrem servidores MCP por um arquivo de configuração. É ali — <b>nunca no código</b> — que ficam as variáveis de ambiente com as suas chaves.</p>
+    <div class="term-box">
+      <div class="term-bar"><i></i><i></i><i></i><span>.mcp.json</span></div>
+      <div class="term-body">{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"consultor-mont"</span>: {
+      <span class="s">"command"</span>: <span class="s">"node"</span>,
+      <span class="s">"args"</span>: [<span class="s">"./mcp-server/index.js"</span>],
+      <span class="s">"env"</span>: {
+        <span class="s">"SUPABASE_URL"</span>: <span class="s">"https://seu-projeto.supabase.co"</span>,
+        <span class="s">"SUPABASE_SERVICE_ROLE_KEY"</span>: <span class="s">"vem de variável de ambiente, nunca hardcoded"</span>
+      }
+    }
+  }
+}</div>
+    </div>
+
+    <h3>3 · Acessar: reiniciar e perguntar</h3>
+    <div class="pipe">
+      <div class="st"><div class="t">Salvar config</div><div class="d"><code>.mcp.json</code> no projeto</div><span class="who you">você faz</span></div>
+      <div class="ar">→</div>
+      <div class="st"><div class="t">Reabrir o Claude Code</div><div class="d">ele lê a config e sobe o servidor</div><span class="who you">você faz</span></div>
+      <div class="ar">→</div>
+      <div class="st"><div class="t">Agente lista</div><div class="d">as ferramentas aparecem disponíveis</div><span class="who auto">automático</span></div>
+      <div class="ar">→</div>
+      <div class="st"><div class="t">Você testa</div><div class="d">peça algo que só a ferramenta resolve</div><span class="who you">você faz</span></div>
+    </div>
+    <p class="sub">Testar é simplesmente pedir em português o que a ferramenta faz — "crie uma tarefa para o cliente X com prazo sexta" — e confirmar que o agente chamou <code>criar_tarefa</code>, não que tentou adivinhar um SQL.</p>
+
+    <div class="callout danger">
+      <b>Ferramenta não aparece?</b> Confira nesta ordem: o servidor sobe sem erro ao rodar manualmente (<code>node mcp-server/index.js</code>)? O caminho em <code>args</code> bate com a pasta real? As variáveis de <code>env</code> estão preenchidas? Reiniciou o Claude Code depois de salvar o <code>.mcp.json</code>?
     </div>
   </section>
 
